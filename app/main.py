@@ -1,5 +1,5 @@
 import json
-import xml.etree.ElementTree as et
+from xml.etree import ElementTree
 from abc import ABC, abstractmethod
 from collections.abc import Callable, Mapping
 
@@ -69,15 +69,15 @@ class JSONSerializer(BookSerializer):
 class XMLSerializer(BookSerializer):
 
     def serialize(self, book: Book) -> str:
-        root = et.Element("book")
+        root = ElementTree.Element("book")
 
-        title = et.SubElement(root, "title")
+        title = ElementTree.SubElement(root, "title")
         title.text = book.title
 
-        content = et.SubElement(root, "content")
+        content = ElementTree.SubElement(root, "content")
         content.text = book.content
 
-        return et.tostring(root, encoding="unicode")
+        return ElementTree.tostring(root, encoding="unicode")
 
 
 BookAction = Callable[[Book], None | str]

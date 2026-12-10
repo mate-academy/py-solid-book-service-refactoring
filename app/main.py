@@ -1,23 +1,23 @@
 from app.book import Book
-from app.displays import BookDisplay, DisplayConsole, DisplayReverse
-from app.printers import BookPrintBook, BookConsole, BookReverse
-from app.serializers import BookSerialize, JsonSerialize, XmlSerialize
+from app.displays import BookDisplay, ConsoleDisplay, ReverseDisplay
+from app.printers import BookPrinter, ConsolePrinter, ReversePrinter
+from app.serializers import BookSerializer, JsonSerializer, XmlSerializer
 
 
 def main(book: Book, commands: list[tuple[str, str]]) -> None | str:
     display = BookDisplay({
-        "console": DisplayConsole(),
-        "reverse": DisplayReverse(),
+        "console": ConsoleDisplay(),
+        "reverse": ReverseDisplay(),
     })
 
-    printer = BookPrintBook({
-        "console": BookConsole(),
-        "reverse": BookReverse(),
+    printer = BookPrinter({
+        "console": ConsolePrinter(),
+        "reverse": ReversePrinter(),
     })
 
-    serializer = BookSerialize({
-        "json": JsonSerialize(),
-        "xml": XmlSerialize(),
+    serializer = BookSerializer({
+        "json": JsonSerializer(),
+        "xml": XmlSerializer(),
     })
 
     for cmd, method_type in commands:

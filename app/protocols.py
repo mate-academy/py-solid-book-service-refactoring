@@ -14,5 +14,5 @@ class PrinterProtocol(Protocol):
 
 
 class SerializerProtocol(Protocol):
-    def serializer(self, book: Book) -> str:
+    def serialize(self, book: Book) -> str:
         ...

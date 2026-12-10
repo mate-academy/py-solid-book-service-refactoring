@@ -2,12 +2,12 @@ from app.book import Book
 from app.protocols import DisplayProtocol
 
 
-class DisplayConsole:
+class ConsoleDisplay:
     def display(self, book: Book) -> None:
         print(book.content)
 
 
-class DisplayReverse:
+class ReverseDisplay:
     def display(self, book: Book) -> None:
         print(book.content[::-1])
 

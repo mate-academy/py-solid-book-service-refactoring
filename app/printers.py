@@ -2,19 +2,19 @@ from app.book import Book
 from app.protocols import PrinterProtocol
 
 
-class BookConsole:
+class ConsolePrinter:
     def print_book(self, book: Book) -> None:
         print(f"Printing the book: {book.title}...")
         print(book.content)
 
 
-class BookReverse:
+class ReversePrinter:
     def print_book(self, book: Book) -> None:
         print(f"Printing the book in reverse: {book.title}...")
         print(book.content[::-1])
 
 
-class BookPrintBook:
+class BookPrinter:
     def __init__(self, print_types: dict[str, PrinterProtocol]) -> None:
         self.print_types = print_types
 

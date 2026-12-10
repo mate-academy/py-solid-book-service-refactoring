@@ -1,10 +1,10 @@
 import json
-import xml.etree.ElementTree as ET
+import xml.etree.ElementTree as ElementTree
 from typing import Protocol
 
 
 class Book:
-    def __init__(self, title: str, content: str):
+    def __init__(self, title: str, content: str) -> None:
         self.title = title
         self.content = content
 
@@ -60,6 +60,7 @@ class BookReverse:
 class BookPrintBook:
     def __init__(self, print_types: dict[str, PrinterProtocol]) -> None:
         self.print_types = print_types
+
     def print_book(self, book: Book, print_type: str) -> None:
         if print_type in self.print_types:
             self.print_types[print_type].print_book(book)
@@ -74,12 +75,12 @@ class JsonSerialize:
 
 class XmlSerialize:
     def serializer(self, book: Book) -> str:
-        root = ET.Element("book")
-        title = ET.SubElement(root, "title")
+        root = ElementTree.Element("book")
+        title = ElementTree.SubElement(root, "title")
         title.text = book.title
-        content = ET.SubElement(root, "content")
+        content = ElementTree.SubElement(root, "content")
         content.text = book.content
-        return ET.tostring(root, encoding="unicode")
+        return ElementTree.tostring(root, encoding="unicode")
 
 
 class BookSerialize:

@@ -2,11 +2,7 @@ import json
 import xml.etree.ElementTree as ET
 
 
-class Book:
-    def __init__(self, title: str, content: str):
-        self.title = title
-        self.content = content
-
+class Display:
     def display(self, display_type: str) -> None:
         if display_type == "console":
             print(self.content)
@@ -15,6 +11,8 @@ class Book:
         else:
             raise ValueError(f"Unknown display type: {display_type}")
 
+
+class Print:
     def print_book(self, print_type: str) -> None:
         if print_type == "console":
             print(f"Printing the book: {self.title}...")
@@ -25,6 +23,8 @@ class Book:
         else:
             raise ValueError(f"Unknown print type: {print_type}")
 
+
+class Serialize:
     def serialize(self, serialize_type: str) -> str:
         if serialize_type == "json":
             return json.dumps({"title": self.title, "content": self.content})
@@ -37,6 +37,12 @@ class Book:
             return ET.tostring(root, encoding="unicode")
         else:
             raise ValueError(f"Unknown serialize type: {serialize_type}")
+
+
+class Book(Display, Print, Serialize):
+    def __init__(self, title: str, content: str):
+        self.title = title
+        self.content = content
 
 
 def main(book: Book, commands: list[tuple[str, str]]) -> None | str:

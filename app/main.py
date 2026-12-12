@@ -1,10 +1,10 @@
 import json
-import xml.etree.ElementTree as element
+import xml.etree.ElementTree as ElementTree
 from abc import ABC, abstractmethod
 
 
 class Book:
-    def __init__(self, title: str, content: str):
+    def __init__(self, title: str, content: str) -> None:
         self.title = title
         self.content = content
 
@@ -52,12 +52,12 @@ class SerializerClass(ABC):
 
 class XmlSerializer(SerializerClass):
     def serialize(self, book: Book) -> str:
-        root = element.Element("book")
-        title = element.SubElement(root, "title")
+        root = ElementTree.Element("book")
+        title = ElementTree.SubElement(root, "title")
         title.text = book.title
-        content = element.SubElement(root, "content")
+        content = ElementTree.SubElement(root, "content")
         content.text = book.content
-        return element.tostring(root, encoding="unicode")
+        return ElementTree.tostring(root, encoding="unicode")
 
 
 class JsonSerializer(SerializerClass):

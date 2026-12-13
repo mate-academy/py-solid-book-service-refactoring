@@ -99,6 +99,7 @@ def work_serialize(method_type: str, book: Book) -> str:
 
     return result_serialize.serialize(book)
 
+
 interfaces = {
     "display": work_display,
     "print": work_print,

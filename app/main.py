@@ -81,24 +81,38 @@ Print: dict[str, type[PrintClass]] = {
 }
 
 
+def work_display(method_type: str, book: Book) -> None:
+    display_class = Display[method_type]
+    result = display_class()
+    result.display(book)
+
+
+def work_print(method_type: str, book: Book) -> None:
+    print_class = Print[method_type]
+    result = print_class()
+    result.print_type(book)
+
+
+def work_serialize(method_type: str, book: Book) -> str:
+    serialization_class = Serializer[method_type]
+    result_serialize = serialization_class()
+
+    return result_serialize.serialize(book)
+
+interfaces = {
+    "display": work_display,
+    "print": work_print,
+    "serialize": work_serialize,
+}
+
+
 def main(book: Book, commands: list[tuple[str, str]]) -> None | str:
     for cmd, method_type in commands:
         try:
-            if cmd == "display":
-                display_class = Display[method_type]
-                result = display_class()
-                result.display(book)
-            elif cmd == "print":
-                print_class = Print[method_type]
-                result = print_class()
-                result.print_type(book)
-            elif cmd == "serialize":
-                serialization_class = Serializer[method_type]
-                result_serialize = serialization_class()
-
-                return result_serialize.serialize(book)
+            result = interfaces[cmd](method_type, book)
         except KeyError:
             raise ValueError(f"Unknown {cmd} type: {method_type}")
+    return result
 
 
 if __name__ == "__main__":
